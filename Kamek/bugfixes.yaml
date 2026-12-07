@@ -358,3 +358,8 @@ hooks:
   - name: SaveFileNoSuperGuideBit
     type: nop_insn
     area_pal: 0x800CE378
+
+  - name: BowserFireImmunity
+    type: add_func_pointer
+    src_addr_pal: 0x80B7E840
+    target_func: 'ReturnTrue'
