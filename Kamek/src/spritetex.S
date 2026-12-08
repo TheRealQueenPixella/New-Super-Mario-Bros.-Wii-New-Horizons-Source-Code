@@ -375,8 +375,6 @@ IgaPukuSoundChange:
 
 .global TEX_Goomba
 TEX_Goomba:
-.global TEX_BuzzyShell
-TEX_BuzzyShell:
 .global TEX_SpinyShell
 TEX_SpinyShell:
 .global TEX_Coaster
@@ -408,8 +406,6 @@ TEX_BigBoo:
 TEX_GabonRock:
 .global TEX_BigBlock
 TEX_BigBlock:
-.global TEX_Manta
-TEX_Manta:
 .global TEX_BlockSlide
 TEX_BlockSlide:
 .global TEX_CloudBounce
@@ -422,10 +418,6 @@ TEX_CloudBounce:
 
 .global TEX_Thwomp
 TEX_Thwomp:
-.global TEX_GiantBuzzy
-TEX_GiantBuzzy:
-.global TEX_Buzzy
-TEX_Buzzy:
 .global TEX_SpikeTop
 TEX_SpikeTop:
 .global TEX_Koopa
@@ -438,8 +430,6 @@ TEX_Bramball:
 TEX_Monty:
 .global TEX_ChainChomp
 TEX_ChainChomp:
-.global TEX_Parabeetle
-TEX_Parabeetle:
 .global TEX_Bomb
 TEX_Bomb:
 .global TEX_ParaBomb
@@ -458,8 +448,6 @@ TEX_IgaPuku:
 	b GetTexFilenameForR5
 
 
-.global TEX_BigGoomba
-TEX_BigGoomba:
 .global TEX_Barrel
 TEX_Barrel:
 .global TEX_Blooper
@@ -478,16 +466,10 @@ TEX_StretchMush:
 TEX_Spinner:
 .global TEX_AirshipGear
 TEX_AirshipGear:
-.global TEX_BigShell
-TEX_BigShell:
 .global TEX_PokeyA
 TEX_PokeyA:
-.global TEX_SpikeBall
-TEX_SpikeBall:
 .global TEX_HuckitBalls
 TEX_HuckitBalls:
-.global TEX_LightBlock
-TEX_LightBlock:
 .global HammerColour
 HammerColour:
 	lwz r5, 4(r30)
@@ -517,22 +499,6 @@ TEX_MushroomPlatform:
 	lwz r5, 4(r30)
 	srwi r5, r5, 20
 	andi. r5, r5, 0xF
-	b GetTexFilenameForR5
-
-
-.global TEX_RollingHills
-TEX_RollingHills:
-	lwz r5, 4(r30)
-
-	# Get style
-	extrwi. r9, r5, 4, 8
-	beq JustUseZero
-
-	extrwi r5, r5, 8, 16
-	b GetTexFilenameForR5
-
-JustUseZero:
-	li r5, 0
 	b GetTexFilenameForR5
 
 .global TEX_Gabon_Spike
@@ -601,14 +567,6 @@ TEX_CheepC:
 	lwz r5, 4(r28)
 	srwi r5, r5, 20
 	andi. r5, r5, 0xF
-	b GetTexFilenameForR5
-
-
-.global TEX_Midway
-TEX_Midway:
-	lwz r5, 4(r29)
-	srwi r5, r5, 24
-	andi. r5, r5, 0xFF
 	b GetTexFilenameForR5
 
 

@@ -36,24 +36,12 @@ hooks:
     src_addr_pal: 0x80875BB4
     target_func: 'TEX_Bush'
 
-  - name: TEX_RollingHills
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x807EF26C
-    target_func: 'TEX_RollingHills'
-
 # The below was added by Tempus
   - name: TEX_Goomba
     type: branch_insn
     branch_type: bl
     src_addr_pal: 0x80031384
     target_func: 'TEX_Goomba'
-
-  - name: TEX_BigGoomba
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x80033350
-    target_func: 'TEX_BigGoomba'
 
   - name: TEX_Barrel
     type: branch_insn
@@ -79,28 +67,10 @@ hooks:
     src_addr_pal: 0x809F63F4
     target_func: 'TEX_Thwomp'
 
-  - name: TEX_GiantBuzzy
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x809B6B44
-    target_func: 'TEX_GiantBuzzy'
-
   - name: BigMetPowFix
     type: add_func_pointer
     src_addr_pal: 0x80AD8A64
     target_func: 'BigMetPowFix'
-
-  - name: TEX_Buzzy
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x80A67834
-    target_func: 'TEX_Buzzy'
-
-  - name: TEX_BuzzyShell
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x80A67540
-    target_func: 'TEX_BuzzyShell'
 
   - name: TEX_SpikeTop
     type: branch_insn
@@ -213,23 +183,11 @@ hooks:
 #    src_addr_pal: 0x80ABF934
 #    target_func: 'TEX_ChainChomp'
 
-  - name: TEX_Manta
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x8085DAA8
-    target_func: 'TEX_Manta'
-
 #  - name: TEX_MantaInherit
 #    type: branch_insn
 #    branch_type: bl
 #    src_addr_pal: 0x8085F6D4
 #    target_func: 'TEX_MantaInherit'
-
-  - name: TEX_Parabeetle
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x80A83260
-    target_func: 'TEX_Parabeetle'
 
   - name: TEX_Bomb
     type: branch_insn
@@ -278,12 +236,6 @@ hooks:
 #     branch_type: bl
 #     src_addr_pal: 0x808F0628
 #     target_func: 'TEX_Boo'
-
-  - name: TEX_Midway
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x807E22C4
-    target_func: 'TEX_Midway'
 
   - name: TEX_Goal
     type: branch_insn
@@ -461,24 +413,6 @@ hooks:
     branch_type: bl
     src_addr_pal: 0x80A9F714
     target_func: 'TEX_PokeySnowman'
-
-  - name: TEX_CloudBounce
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x80A5C900
-    target_func: 'TEX_CloudBounce'
-
-  - name: TEX_SpikeBall
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x809B7620
-    target_func: 'TEX_SpikeBall'
-
-  - name: TEX_SpikeBallSmall
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x80AB6054
-    target_func: 'TEX_SpikeBall'
 
   - name: TEX_Huckit
     type: branch_insn
@@ -664,12 +598,6 @@ hooks:
     src_addr_pal: 0x808A2430
     target_func: 'TEX_AirshipGear'
 
-  - name: TEX_BigShell
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x807BE520
-    target_func: 'TEX_BigShell'
-
   - name: TEX_MushroomPlatform
     type: branch_insn
     branch_type: bl
@@ -771,12 +699,6 @@ hooks:
 #    src_addr_pal: 0x80A25238
 #    target_func: 'IgaPukuSoundChange'
 
-  - name: TEX_LightBlock
-    type: branch_insn
-    branch_type: bl
-    src_addr_pal: 0x80855804
-    target_func: 'TEX_LightBlock'
-
 #  - name: GLOW_LightBlock
 #    type: branch_insn
 #    branch_type: b
@@ -835,3 +757,18 @@ hooks:
     branch_type: bl
     src_addr_pal: 0x808022BC
     target_func: 'sandPillarZOrder(dStageActor_c *, int)'
+
+  - name: WmPodobooFix
+    type: patch
+    addr_pal: 0x80982060
+    data: '6733642f7430302e627272657300' # 'g3d/t00.brres\0'
+
+  - name: WmKuriboFix
+    type: patch
+    addr_pal: 0x80988748
+    data: '6733642f7430302e627272657300' # 'g3d/t00.brres\0'
+
+  - name: WmTogezoFix
+    type: patch
+    addr_pal: 0x80986080
+    data: '6733642f7430302e627272657300' # 'g3d/t00.brres\0'
